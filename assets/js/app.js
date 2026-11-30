@@ -416,6 +416,9 @@ const tabbar = $("#tabbar"), msheet = $("#msheet"), msBody = $("#msBody");
 function openSheetMenu(key){ $("#msTitle").textContent = MENU_TITLE[key]; msBody.innerHTML = menuHTML(key, true);
   try { msheet.showModal(); } catch (err) { msheet.setAttribute("open", ""); } }
 tabbar.addEventListener("click", e => { const b = e.target.closest("button[data-menu]"); if (b) openSheetMenu(b.dataset.menu); });
+// 2026-11-30 첫 화면 버튼(대표 사례 보기 · 30초 영상 보기)이 보이는 동안에는 아래 탭바를 내려 둠 — 버튼이 탭바에 가리지 않게
+const heroCta = $("#top .hero-cta");
+if (heroCta && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(en => { tabbar.classList.toggle("off", en.isIntersecting); tabbar.inert = en.isIntersecting; }), {threshold: 0}).observe(heroCta);
 msBody.addEventListener("click", e => menuAction(e, () => msheet.close()));
 $("#msClose").addEventListener("click", () => msheet.close());
 msheet.addEventListener("click", e => { if (e.target === msheet) msheet.close(); });

@@ -416,9 +416,15 @@ const tabbar = $("#tabbar"), msheet = $("#msheet"), msBody = $("#msBody");
 function openSheetMenu(key){ $("#msTitle").textContent = MENU_TITLE[key]; msBody.innerHTML = menuHTML(key, true);
   try { msheet.showModal(); } catch (err) { msheet.setAttribute("open", ""); } }
 tabbar.addEventListener("click", e => { const b = e.target.closest("button[data-menu]"); if (b) openSheetMenu(b.dataset.menu); });
-// 2026-11-30 첫 화면 버튼(대표 사례 보기 · 30초 영상 보기)이 보이는 동안에는 아래 탭바를 내려 둠 — 버튼이 탭바에 가리지 않게
+// 2026-11-30 첫 화면(관점 상자~대표 사례 보기·30초 영상 보기 버튼)을 지나기 전에는 관점과 관계없이 아래 탭바를 내려 둠.
+// 탭바는 첫 화면 버튼이 위쪽 이름 줄 밑으로 완전히 지나간 지점에서 나타남 — 모든 관점에서 같은 기준
 const heroCta = $("#top .hero-cta");
-if (heroCta && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(en => { tabbar.classList.toggle("off", en.isIntersecting); tabbar.inert = en.isIntersecting; }), {threshold: 0}).observe(heroCta);
+if (heroCta){ let q = 0;
+  const sync = () => { q = 0; const off = heroCta.getBoundingClientRect().bottom > barH(); tabbar.classList.toggle("off", off); tabbar.inert = off; };
+  const ask = () => { if (!q) q = requestAnimationFrame(sync); };
+  addEventListener("scroll", ask, {passive: true}); addEventListener("resize", ask);
+  if ("ResizeObserver" in window) new ResizeObserver(ask).observe($("#top"));
+  sync(); }
 msBody.addEventListener("click", e => menuAction(e, () => msheet.close()));
 $("#msClose").addEventListener("click", () => msheet.close());
 msheet.addEventListener("click", e => { if (e.target === msheet) msheet.close(); });

@@ -11,13 +11,13 @@ const DIAGRAMS = {};
 
   // 질레트: 조합별 추적
   const ON=[1,2,5,9,10,14,18,19,22,27,28];
-  s=`<svg viewBox="0 0 520 470" role="img" aria-label="매체, 타깃, 소재, 카피 조합별로 구매전환을 추적하고 성과를 비교해 운영을 조정한 구조">`;
+  s=`<svg viewBox="0 0 520 470" role="img" aria-label="매체, 타깃, 소재, 카피 조합별로 구매 전환을 추적하고 성과를 비교해 운영을 조정한 구조">`;
   ["매체","타깃","소재","카피"].forEach((t,i)=>{ const x=8+i*128; s+=`<g${at(i*.12,"pop")}>${box(x,6,120,56,t,{fs:21})}</g>`+ln(x+60,62,x+60,104,.55+i*.05); });
-  s+=ln(68,104,452,104,.8)+ln(260,104,260,132,.95)+`<text x="260" y="162" text-anchor="middle" font-size="19" font-weight="600" fill="${B}"${at(1.1,"fade")}>조합별 구매전환 추적</text>`;
+  s+=ln(68,104,452,104,.8)+ln(260,104,260,132,.95)+`<text x="260" y="162" text-anchor="middle" font-size="19" font-weight="600" fill="${B}"${at(1.1,"fade")}>조합별 구매 전환 추적</text>`;
   for(let r=0;r<4;r++) for(let c=0;c<8;c++){ const i=r*8+c,x=37+c*63.7,y=208+r*54;
     s+=`<circle class="${ON.includes(i)?"":"lo"}" cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${L}" stroke-width="2"${at(1.3+c*.03+r*.07,"pop",.3)}/>`;
-    if(ON.includes(i)) s+=`<g data-idle="pulse" style="--d:${(ON.indexOf(i)*.37).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="18" fill="${N}"${at(2.3+ON.indexOf(i)*.13,"pop",.3)}/></g>`; }
-  s+=`<g${at(3.9,"fade")}><circle cx="37" cy="436" r="10" fill="${N}"/><text x="56" y="443" font-size="18" fill="${B}">성과가 높은 조합</text><circle cx="275" cy="436" r="9" fill="#fff" stroke="${L}" stroke-width="2"/><text x="294" y="443" font-size="18" fill="${B}">성과가 낮은 조합</text></g></svg>`;
+    if(ON.includes(i)) s+=`<g class="hi" data-idle="pulse" style="--d:${(ON.indexOf(i)*.37).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="18" fill="${N}"${at(2.3+ON.indexOf(i)*.13,"pop",.3)}/></g>`; }
+  s+=`<g class="lgd"${at(3.9,"fade")}><circle cx="37" cy="436" r="10" fill="${N}"/><text x="56" y="443" font-size="18" fill="${B}">성과가 높은 조합</text><circle cx="275" cy="436" r="9" fill="#fff" stroke="${L}" stroke-width="2"/><text x="294" y="443" font-size="18" fill="${B}">성과가 낮은 조합</text></g></svg>`;
   DIAGRAMS.gillette=s;
 
   // PCA: 제각각인 자료가 공통 기준의 표로 (밝은 바탕용)
@@ -86,12 +86,12 @@ const DIAGRAMS = {};
   s+=`<text x="260" y="378" text-anchor="middle" font-size="18" fill="${B}"${at(2.0,"fade")}>국가, 제품, KPI별 성과를 비교해 구조와 예산 조정</text></svg>`;
   DIAGRAMS.lg=s;
 
-  // 연간 전략: 퍼널에 중간 단계 추가
+  // 연간 전략: 퍼널에 중간 단계 추가(광고주와 협의해 적용)
   s=`<svg viewBox="0 0 520 470" role="img" aria-label="인지에서 전환으로 바로 이어지지 않던 퍼널에 영상 시청 중심의 중간 단계를 넣어 고려와 전환으로 잇는 구조">`;
   const st=[["인지","브랜드 지표는 상승",480,S,N,0],["중간 단계(evoke)","영상 시청",400,N,"#fff",1.5],["고려","consideration",320,S,N,.25],["전환","conversion",240,S,N,.5]];
   st.forEach(([t,sub,w,f,col,tt],i)=>{ const x=260-w/2,y=20+i*100; s+=`<g class="${i===1?"evk":""}"${i===1?' data-idle="breathe"':""}><g${at(tt,"pop",.4)}><rect x="${x}" y="${y}" width="${w}" height="80" rx="16" fill="${f}"/><text x="260" y="${y+36}" text-anchor="middle" font-size="21" font-weight="700" fill="${col}">${t}</text><text x="260" y="${y+62}" text-anchor="middle" font-size="16" fill="${col==="#fff"?"#c9d5e1":B}">${sub}</text></g></g>`; });
   s+=`<text class="gaptx" x="260" y="168" text-anchor="middle" font-size="18" font-weight="600" fill="#c0463e" style="opacity:0"${at(.6,"gap",1.3)}>여기서 전환으로 잘 이어지지 않음</text>`;
-  s+=`<text x="260" y="458" text-anchor="middle" font-size="17" fill="${B}"${at(2.1,"fade")}>중간 단계를 추가하자고 제안. 인과관계 분석은 하지 않음</text></svg>`;
+  s+=`<text x="260" y="458" text-anchor="middle" font-size="17" fill="${B}"${at(2.1,"fade")}>광고주와 협의해 중간 단계를 적용. 인과관계 분석은 하지 않음</text></svg>`;
   DIAGRAMS.funnel=s;
 
   // 대시보드 전환: 취합 기간
@@ -167,12 +167,12 @@ function playDiagram(root, btn){ const els = [...root.querySelectorAll("[data-t]
   root._raf = requestAnimationFrame(frame); }
 /* 사례별 인터랙션: 수치 없이 구조만, 문구는 확인된 사실만 */
 const INTERACT = {
-  gillette: {kind:"toggle", label:"성과가 높은 조합만 보기", cls:"only-hi"},
+  gillette: {kind:"seg", opts:[["측정 전","before"],["측정 후",""]]},
   pca:      {kind:"seg", opts:[["정리 전","before"],["정리 후",""]]},
-  funnel:   {kind:"seg", opts:[["제안 전","before"],["제안 후",""]]},
+  funnel:   {kind:"seg", opts:[["적용 전","before"],["적용 후",""]]},
   tab:      {kind:"note", opts:[
-    ["자사 사용자","업그레이드하거나 신규 제품으로 바꾸는 자사 사용자는 디스플레이 크기와 품질, S펜 기능 개선 같은 요인이 뚜렷했습니다."],
-    ["경쟁사 사용자","경쟁 태블릿에서 넘어오는 사용자는 가격이 더 큰 이유로 보였습니다. 하지만 가격만 말하면 프리미엄 이미지가 떨어져, DeX 환경, 상자에 기본 포함된 S펜, 안드로이드 환경을 더 강조했습니다."]]}
+    ["자사 사용자","화면과 S펜 개선에 따른 업그레이드 동기"],
+    ["경쟁사 사용자","가격보다 사용 경험을 앞세운 메시지"]]}
 };
 function addInteraction(root, key){ const it = INTERACT[key]; if (!it) return;
   const box = document.createElement("div"); box.className = "ctl"; box.setAttribute("role","group"); box.setAttribute("aria-label","도식 보기 방식");

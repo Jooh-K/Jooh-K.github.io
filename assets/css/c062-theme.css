@@ -1,0 +1,43 @@
+/* C062W 2단계 웹 국소 표시 규칙 (2026-11-30: 색은 공개 원본 그대로, 배치·줄바꿈 규칙만) */
+
+/* 연간 전략 사례 제목: 정확히 2줄 */
+#w-PRJ-04 h3 .career-title-line{display:block;white-space:nowrap}
+
+/* 숫자 성과 묶음 한 줄 유지 */
+#w-PRJ-04 .case-fig strong{white-space:nowrap}
+
+/* CRM 도식 아래 설명 한 줄 */
+#w-PRJ-08 .dnote{white-space:nowrap;max-width:none}
+
+/* 390 모바일: 헤더 이름 넘침 방지, 연간 제목 크기 국소 조정 */
+@media (max-width:600px){
+  .brand{min-width:0}
+  .brand b{font-size:17px;letter-spacing:-.02em}
+  #w-PRJ-04 h3{font-size:clamp(22px,6.6vw,28px)}
+  #w-PRJ-04 .case-fig strong{font-size:clamp(22px,6.2vw,26px)}
+  #w-PRJ-08 .dnote{font-size:clamp(13.5px,3.8vw,15.5px)}
+}
+
+/* C065 어구 단위 줄바꿈: 줄바꿈 속성만 추가 (글꼴·크기·여백·폭·색 무변경) */
+body,h1,h2,h3,h4,#heroTitle,#heroSub{word-break:keep-all;overflow-wrap:anywhere}
+p,li,dd,figcaption,#heroSub,#shBody span{text-wrap:balance}
+h1,h2,h3,h4{text-wrap:balance}
+.career-phrase,#shBody .career-phrase,#heroSub .career-phrase{white-space:nowrap}
+
+/* C066 모바일 첫 화면 전용: 제목 승인 줄 그대로, 부제 pretty 해제, 버튼·AX 최소 간격 */
+@media (max-width:600px){
+  #heroTitle,#heroTitle .ln,#heroTitle .ln>span{text-wrap:wrap}
+  #top .hero-cta{margin-top:18px}
+  #top[data-mobile-lens="ax"] #heroSub{margin-top:24px}
+  #top[data-mobile-lens="ax"] .hero-grid{row-gap:22px}
+}
+
+/* C068W 데스크톱 상세 사실 상자: 동일 2열(4개 상자 2x2), 모바일은 기존 세로 유지 */
+@media (min-width:601px){
+  #sheet .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 2026-11-30 Gillette 도식 '측정 전/후': 측정 전에는 조합별 성과 표시를 감춤 (색 무변경) */
+.diagram.before .hi{opacity:0 !important}
+.diagram.before .lgd{opacity:.35 !important}
+

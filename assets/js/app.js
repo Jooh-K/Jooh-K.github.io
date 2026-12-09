@@ -377,7 +377,7 @@ function menuHTML(key, inSheet){
   if (key === "archive") return head + `<div class="mg-cols">${CO.map(([co, per]) => `<div><h4>${co} ${per}</h4>${RECORDS.filter(r => r.company === co).map(r => `<a class="mg-item" href="#case-${r.id}"><small>${esc((r.period.match(/\d{4}/) || [""])[0])}</small><span>${esc(r.title)}</span></a>`).join("")}</div>`).join("")}</div>`;
   if (key === "lab") return head + `<div class="mg-grid">${LAB.map((it, i) => `<a class="mg-item" href="#lab-${i}" data-go="el"><span>${esc(it.title)}<em>${esc(it.status)}</em></span></a>`).join("")}</div>`;
   if (key === "watch") return head + `<div class="mg-grid"><a class="mg-item" href="#film" data-go="sec"><small>30초</small><span>경력 흐름<em>첫 화면 바로 아래</em></span></a>
-    <a class="mg-item" href="#intro" data-go="el"><small>34초</small><span>경력 소개</span></a><a class="mg-item" href="#qa" data-go="el"><small>38초</small><span>묻고 답하기</span></a></div>`;
+    <a class="mg-item" href="#intro" data-go="el"><small>34초</small><span>경력 소개</span></a><a class="mg-item" href="#qa" data-go="el"><small>44초</small><span>묻고 답하기</span></a></div>`;
   return head;
 }
 function menuAction(e, after){

@@ -33,8 +33,8 @@ const DIAGRAMS = {};
   DIAGRAMS.pca=s+`</svg>`;
 
   // 태블릿 신제품: 세 고객군과 메시지
-  s=`<svg viewBox="0 0 520 440" role="img" aria-label="재구매, 신규 수요, 경쟁사 전환 세 고객군의 동기를 CRM 단계와 콘텐츠 방향으로 연결한 구조">`;
-  [["재구매","기존 사용자","다시 선택할 이유"],["신규 수요","관심사 기반","처음 필요해질 이유"],["경쟁사 전환","경쟁사 사용자","브랜드를 바꿀 이유"]].forEach((g,i)=>{ const x=4+i*172,cx=x+84;
+  s=`<svg viewBox="0 0 520 440" role="img" aria-label="기존 사용자, 신규 수요층, 경쟁사 태블릿 사용자에게 제안할 내용을 CRM 단계별 목표와 연결한 구조">`;
+  [["재구매","기존 사용자","다시 선택할 이유"],["신규 수요","관심사 기반","처음 필요해질 이유"],["경쟁사 사용자","경쟁 태블릿 보유","제안할 사용 경험"]].forEach((g,i)=>{ const x=4+i*172,cx=x+84;
     s+=`<g${at(i*.22,"pop")}>${box(x,6,168,84,"")}<text x="${cx}" y="42" text-anchor="middle" font-size="21" font-weight="700" fill="${N}">${g[0]}</text><text x="${cx}" y="70" text-anchor="middle" font-size="16" fill="${B}">${g[1]}</text></g>`;
     s+=ln(cx,90,cx,150,.8+i*.12)+dn(cx,150,1.05+i*.12)+`<text x="${cx}" y="188" text-anchor="middle" font-size="17" font-weight="600" fill="${B}"${at(1.2+i*.15,"fade")}>${g[2]}</text>`+ln(cx,206,cx,268,1.8); });
   s+=ln(88,268,432,268,2.1)+ln(260,268,260,308,2.3)+dn(260,308,2.5);
